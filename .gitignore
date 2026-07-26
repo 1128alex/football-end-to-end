@@ -1,0 +1,52 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.python-version
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+backend/venv/
+cv-engine/venv/
+
+# Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/dist/
+frontend/.turbo/
+
+sn-calibration/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+cv-engine/output/*
+!cv-engine/output/.gitkeep
+cv-engine/data/raw/*
+!cv-engine/data/raw/.gitkeep
+*.log
+*.tmp
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+
+*.pt
+*.pth
+*.zip
+*.mp4
+*.png
+
+main2.py
