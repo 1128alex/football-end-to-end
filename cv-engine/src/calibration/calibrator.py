@@ -96,7 +96,7 @@ class PitchCalibrator:
             if grass_homography is not None:
                 self.last_homography = grass_homography
                 self.last_method = "grass"
-                return self.last_homography
+                return grass_homography
 
         extremities = self.detect_extremities(frame)
         self._accumulated_extremities.update(extremities)
@@ -104,16 +104,15 @@ class PitchCalibrator:
         success, homography, _ = homography_from_extremities(
             self._accumulated_extremities, self.field, w, h
         )
-        if (
-            success
-            and homography is not None
-            and validate_homography(homography, w, h)
-        ):
-            self.last_homography = homography
-            self.last_method = "lines"
-            return self.last_homography
+        if success and homography is not None and validate_homography(homography, w, h):
+            #     self.last_homography = homography
+            #     self.last_method = "lines"
+            #     return self.last_homography
 
-        return self.last_homography
+            # return self.last_homography
+            return homography
+
+        return None
 
     def reset(self) -> None:
         """Clear cached homography (e.g. on camera cut)."""
